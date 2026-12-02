@@ -1,0 +1,596 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>4WD Smart Car Assembly</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Interactive, step-by-step assembly manual for the LAFVIN 4WD Smart Robot Car Kit V2 (LA038).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=Lexend:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a printed assembly manual on a phone. The 3D "page" fills the top, the
+   instruction sheet sits below it (beside it on wide screens), a pager closes the frame.
+   One deliberate paper look: white stock, black line art, one signal-orange highlight. */
+:root {
+  --paper: #fbfbf8;
+  --sheet: #ffffff;
+  --ink: #161616;
+  --ink-2: #4b4b46;
+  --ink-3: #8a8a84;
+  --rule: #dddcd5;
+  --wash: #f2f1ec;
+  --accent: #ef5a1c;
+  --accent-ink: #b8400e;
+  --accent-soft: #ffe6da;
+  --ok: #12804a;
+  --ok-soft: #e3f4ea;
+  --bad: #d23a2a;
+  --bad-soft: #fde8e5;
+  --font-display: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --line: 1.5px solid var(--ink);
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#app { position: relative; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.covered .topbar, .covered .pager { visibility: hidden; }
+.covered .badge, .covered .vtools, .covered .hint, .covered .tags, .covered .sheet { display: none; }
+.covered .viewport { grid-row: 1 / -1; grid-column: 1 / -1; }
+
+/* top bar */
+.topbar {
+  display: flex; align-items: center; gap: 10px;
+  padding-block: 8px;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  background: var(--sheet); border-bottom: var(--line);
+  min-width: 0;
+}
+.brand { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.brand b { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 0.01em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand span { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg { display: inline-flex; border: var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+.seg button { border: 0; background: transparent; padding: 5px 10px; font-family: var(--font-display); font-size: 12px; font-weight: 600; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.iconbtn {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; border: var(--line); background: #fff;
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+.iconbtn svg { width: 18px; height: 18px; }
+
+/* stage */
+.stage { min-height: 0; display: grid; grid-template-rows: minmax(0, 56fr) minmax(0, 44fr); }
+.viewport { position: relative; min-height: 0; overflow: hidden; background: var(--paper); }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+.badge {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  width: 74px; height: 74px; border-radius: 50%; background: #fff; border: 2px solid var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-display); pointer-events: none; z-index: 3;
+}
+.badge small { font-size: 12px; font-weight: 600; line-height: 1; margin-top: 2px; }
+.badge strong { font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.badge.wide strong { font-size: 26px; }
+.vtools {
+  position: absolute; z-index: 3; display: flex; flex-direction: column; gap: 8px;
+  right: max(12px, env(safe-area-inset-right, 0px)); bottom: 12px;
+}
+.vtools .iconbtn { background: rgba(255,255,255,0.92); }
+.hint {
+  position: absolute; z-index: 2; left: max(12px, env(safe-area-inset-left, 0px)); bottom: 14px;
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); background: rgba(255,255,255,0.85);
+  padding: 3px 8px; border-radius: 999px; border: 1px solid var(--rule); pointer-events: none;
+}
+.tags { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.tag {
+  position: absolute; transform: translate(-50%, -100%); margin-top: -8px;
+  font-family: var(--font-mono); font-weight: 600; font-size: 12px; line-height: 1;
+  background: var(--accent); color: #fff; padding: 4px 6px; border-radius: 6px; white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25);
+}
+.tag::after { content: ""; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); border: 5px solid transparent; border-bottom: 0; border-top-color: var(--accent); }
+.tag.ink { background: var(--ink); }
+.tag.ink::after { border-top-color: var(--ink); }
+.nogl {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+  font-family: var(--font-display); color: var(--ink-2);
+}
+
+/* instruction sheet */
+.sheet {
+  background: var(--sheet); border-top: var(--line);
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.sheet-inner {
+  padding-block: 14px 18px;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform .28s ease, opacity .28s ease;
+}
+.sheet-inner.out-l { transform: translateX(-28px); opacity: 0; }
+.sheet-inner.out-r { transform: translateX(28px); opacity: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.eyebrow .chip { background: var(--ink); color: #fff; border-radius: 4px; padding: 1px 6px; letter-spacing: 0.06em; }
+.title { font-family: var(--font-display); font-weight: 700; font-size: 23px; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.say { margin: 0; max-width: 62ch; color: var(--ink); }
+.say b { font-weight: 700; }
+.port { font-family: var(--font-mono); font-weight: 600; font-size: 0.86em; background: var(--ink); color: #fff; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.port.hot { background: var(--accent); }
+
+/* hardware callouts, IKEA-style boxes */
+.callouts { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.callout {
+  flex: none; width: 96px; border: var(--line); border-radius: 10px; background: #fff;
+  display: flex; flex-direction: column; align-items: center; padding: 6px 6px 8px; cursor: pointer;
+  text-align: center;
+}
+.callout:hover { background: var(--wash); }
+.callout img, .callout .ph { width: 78px; height: 78px; object-fit: contain; display: block; }
+.callout .ph { display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); }
+.callout .n { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.callout .c { font-family: var(--font-mono); font-size: 10.5px; line-height: 1.2; color: var(--ink-2); margin-top: 3px; }
+
+/* do / don't panels */
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tip { border: var(--line); border-radius: 10px; padding: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; background: #fff; }
+.tip .g { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 15px; color: #fff; background: var(--ink); }
+.tip.ok .g { background: var(--ok); }
+.tip.bad .g { background: var(--bad); }
+.tip.warn { background: var(--accent-soft); border-color: var(--accent-ink); }
+.tip.warn .g { background: var(--accent); }
+.tip p { margin: 0; font-size: 14.5px; line-height: 1.4; min-width: 0; }
+.tip svg { grid-column: 1 / -1; width: 100%; height: auto; max-height: 120px; }
+
+/* wiring */
+.links { display: grid; gap: 6px; }
+.link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; border-bottom: 1px dashed var(--rule); padding-bottom: 6px; }
+.link span:first-child { min-width: 0; }
+.link .port { font-size: 13px; padding: 2px 7px; }
+.boardmap { border: var(--line); border-radius: 10px; background: #fff; padding: 6px; overflow-x: auto; }
+.boardmap svg { display: block; width: 100%; min-width: 300px; height: auto; }
+.pinmap { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pinmap th, .pinmap td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.pinmap th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.pinmap td:nth-child(2), .pinmap td:nth-child(3) { font-family: var(--font-mono); white-space: nowrap; }
+.tablewrap { overflow-x: auto; }
+
+/* inventory */
+.inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.inv button {
+  position: relative; border: var(--line); border-radius: 10px; background: #fff; padding: 6px 6px 8px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; min-width: 0;
+}
+.inv button[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); }
+.inv button[aria-pressed="true"]::after {
+  content: "✓"; position: absolute; top: 5px; right: 6px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ok); color: #fff; font-weight: 800; font-size: 12px; display: grid; place-items: center;
+}
+.inv img, .inv .ph { width: 70px; height: 70px; object-fit: contain; }
+.inv .ph { display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); }
+.inv .n { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.1; }
+.inv .c { font-size: 12px; line-height: 1.2; color: var(--ink-2); overflow-wrap: anywhere; }
+.inv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.inv-head h3 { margin: 0; font-family: var(--font-display); font-size: 15px; }
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+.helper { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; border: var(--line); border-radius: 10px; padding: 8px 10px; }
+.helper svg { width: 64px; height: 64px; }
+.helper p { margin: 0; font-size: 14.5px; }
+
+/* video chip, ordered steps, outbound links */
+.vid { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 5px; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink); text-decoration: none; background: #fff; }
+.vid:hover { background: var(--wash); }
+.vid i { width: 20px; height: 20px; border-radius: 50%; background: var(--bad); display: grid; place-items: center; }
+.vid svg { width: 10px; height: 10px; fill: #fff; }
+.olist { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 62ch; }
+.ext { display: grid; gap: 6px; }
+.ext a { display: flex; justify-content: space-between; gap: 10px; align-items: center; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; color: var(--ink); text-decoration: none; font-size: 14px; background: var(--wash); }
+.ext a span:first-child { min-width: 0; text-decoration: underline; text-underline-offset: 2px; }
+
+/* pin-to-pin wiring chart */
+.chart { border: var(--line); border-radius: 10px; background: #fff; padding: 8px 10px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 300px; height: auto; }
+.chart .ct { font: 600 10.5px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-2); }
+.chart .pp { fill: #fff; stroke: var(--ink); stroke-width: 1.4; }
+.chart .pj { stroke-dasharray: 3 2.5; fill: var(--wash); }
+.chart .pl { font: 600 13px var(--font-mono); fill: var(--ink); }
+.chart .ps { font: 500 10.5px var(--font-mono); fill: var(--ink-2); }
+.chart .wu { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.chart .wr { fill: none; stroke-width: 3.6; stroke-linecap: round; }
+
+/* troubleshooting cards */
+.fixes { display: grid; gap: 10px; }
+.fix { border: var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 7px; background: #fff; min-width: 0; }
+.fix h3 { margin: 0; font-family: var(--font-display); font-size: 16px; line-height: 1.2; }
+.fix p { margin: 0; font-size: 14.5px; line-height: 1.4; }
+code.snip { display: block; overflow-x: auto; white-space: pre; font-family: var(--font-mono); font-size: 13px; background: var(--wash); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 9px; }
+
+/* copyable sketch */
+.codebox { border: var(--line); border-radius: 10px; overflow: hidden; background: #fff; min-width: 0; }
+.codebar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 6px 5px 10px; border-bottom: 1px solid var(--rule); background: var(--wash); font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); }
+.codebar .copy { border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; padding: 3px 11px; font-family: var(--font-display); font-size: 12px; font-weight: 600; cursor: pointer; }
+.codebox pre { margin: 0; padding: 10px 12px; overflow: auto; max-height: 340px; overscroll-behavior: contain; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
+.tip p a { color: inherit; font-weight: 600; }
+
+/* pager */
+.pager {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding-block: 8px;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  background: var(--sheet); border-top: var(--line);
+}
+.navbtn {
+  height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: var(--line); background: #fff;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.navbtn.primary { background: var(--ink); color: #fff; }
+.navbtn:disabled { opacity: 0.35; cursor: default; }
+.navbtn svg { width: 18px; height: 18px; }
+.progress { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.progress .lbl { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; overflow: hidden; }
+.progress .lbl span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 8px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff; }
+.track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); width: 0; transition: width .3s ease; }
+
+/* contents drawer */
+.drawer { position: fixed; inset: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr); }
+.drawer[hidden] { display: none !important; }
+.drawer .scrim { position: absolute; inset: 0; background: rgba(22,22,22,0.35); }
+.drawer .panel {
+  position: relative; margin-left: auto; width: min(420px, 100%); height: 100%; background: var(--sheet);
+  border-left: var(--line); overflow-y: auto; display: flex; flex-direction: column;
+}
+.drawer .panel header {
+  position: sticky; top: 0; background: var(--sheet); border-bottom: var(--line); display: flex; align-items: center; gap: 10px;
+  padding-block: 10px; padding-left: 16px; padding-right: var(--gutter-r);
+}
+.drawer .panel header h2 { margin: 0; flex: 1; font-family: var(--font-display); font-size: 18px; }
+.toc { list-style: none; margin: 0; padding: 8px 0 24px; }
+.toc .ch { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); padding: 14px 16px 4px; }
+.toc button {
+  width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer;
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  padding: 8px var(--gutter-r) 8px 16px;
+}
+.toc button:hover { background: var(--wash); }
+.toc button[aria-current="step"] { background: var(--accent-soft); }
+.toc .num { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.toc .done { font-size: 12px; color: var(--ok); font-weight: 700; }
+.toc .kitswitch { display: flex; gap: 8px; padding: 12px 16px 6px; flex-wrap: wrap; }
+.toc .kitswitch button { width: auto; flex: 1 1 140px; display: block; text-align: center; border: var(--line); border-radius: 999px; padding: 7px 10px; font-family: var(--font-display); font-weight: 600; font-size: 13px; background: #fff; }
+.toc .kitswitch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* cover */
+.cover {
+  position: absolute; inset: 0; z-index: 10; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  pointer-events: none;
+}
+.cover[hidden] { display: none !important; }
+.cover .headline {
+  pointer-events: none; display: flex; flex-direction: column; align-items: center; padding-top: clamp(18px, 6vh, 64px);
+  text-align: center; gap: 4px;
+}
+.cover .headline h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em;
+  font-size: clamp(46px, 13vw, 92px); line-height: 0.92; color: var(--ink);
+}
+.cover .headline h1 .arr { display: inline-block; transform: translateY(-0.06em); }
+.cover .headline .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); margin-bottom: 10px; }
+.cover .foot {
+  pointer-events: auto; background: var(--sheet); border-top: var(--line);
+  padding-block: 16px 18px; padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  display: grid; gap: 12px;
+}
+.cover .kit { display: grid; gap: 4px; }
+.cover .kit h2 { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.1; }
+.cover .kit p { margin: 0; color: var(--ink-2); font-size: 14px; max-width: 60ch; }
+.coverL, .coverR { display: grid; gap: 12px; min-width: 0; }
+.kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.kits[hidden] { display: none !important; }
+.kitcard { text-align: left; border: var(--line); border-radius: 12px; background: #fff; padding: 9px 11px; cursor: pointer; display: grid; gap: 2px; min-width: 0; align-content: start; }
+.kitcard b { font-family: var(--font-display); font-size: 14.5px; line-height: 1.2; }
+.kitcard span { font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+.kitcard[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink); }
+.cover .facts { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+.cover .facts b { color: var(--ink); font-weight: 600; }
+.slide {
+  position: relative; height: 58px; border: 2px solid var(--ink); border-radius: 999px; background: #fff;
+  touch-action: none; user-select: none; overflow: hidden;
+}
+.slide .lane { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--ink-2); padding-left: 40px; }
+.slide .knob {
+  position: absolute; top: 4px; left: 4px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: #fff;
+  display: grid; place-items: center; cursor: grab; padding: 0;
+}
+.slide .knob svg { width: 22px; height: 22px; }
+.slide .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent-soft); }
+.resume { justify-self: start; border: 0; background: none; padding: 0; font-family: var(--font-mono); font-size: 12px; text-decoration: underline; cursor: pointer; color: var(--ink-2); }
+.note { font-size: 12px; color: var(--ink-3); margin: 0; }
+
+@media (min-width: 960px) {
+  .stage { grid-template-columns: minmax(0, 1fr) 430px; grid-template-rows: minmax(0, 1fr); }
+  .sheet { border-top: 0; border-left: var(--line); }
+  .badge { width: 88px; height: 88px; top: 18px; }
+  .badge strong { font-size: 42px; }
+  .cover .foot { grid-template-columns: minmax(0, 1fr) 400px; align-items: end; column-gap: 28px; }
+}
+@media (max-height: 560px) and (max-width: 959px) {
+  .stage { grid-template-rows: minmax(0, 52fr) minmax(0, 48fr); }
+  .badge { width: 58px; height: 58px; }
+  .badge strong { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-inner, .track i { transition: none; }
+}
+
+/* ---------- print studio ---------- */
+.pbtn { display: inline-flex; align-items: center; gap: 7px; border: var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; flex: none; }
+.pbtn svg { width: 17px; height: 17px; }
+.pbtn.solid { background: var(--ink); color: #fff; }
+.pbtn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.coverR .pbtn { align-self: flex-start; margin-top: 10px; }
+.studio { position: fixed; inset: 0; z-index: 30; background: var(--paper); display: grid; grid-template-rows: auto auto minmax(0,1fr); }
+.studio[hidden] { display: none !important; }
+.studio > header { display: flex; align-items: center; gap: 10px; padding: 8px var(--gutter-r) 8px var(--gutter-l); background: var(--sheet); border-bottom: var(--line); }
+.studio > header h2 { margin: 0; flex: 1; font-family: var(--font-display); font-size: 17px; }
+.stabs { display: flex; gap: 6px; padding: 8px var(--gutter-r) 8px var(--gutter-l); background: var(--wash); border-bottom: 1px solid var(--rule); overflow-x: auto; }
+.stabs button { border: var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.stabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.spane { min-height: 0; overflow: auto; }
+.spane[hidden] { display: none !important; }
+.pgrid { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(220px,42%) minmax(0,1fr); height: 100%; }
+@media (min-width: 900px) { .pgrid { grid-template-columns: minmax(0,1.4fr) minmax(340px,1fr); grid-template-rows: minmax(0,1fr); } }
+.pview { position: relative; background: #fff; border-bottom: 1px solid var(--rule); min-height: 0; }
+.pview canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.pview .fit { position: absolute; left: 12px; top: 10px; right: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11.5px; pointer-events: none; }
+.pview .fit span { background: rgba(255,255,255,.92); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 9px; }
+.pview .fit .ok { color: var(--ok); border-color: var(--ok); } .pview .fit .bad { color: var(--bad); border-color: var(--bad); }
+.pview .bedsel { position: absolute; right: 12px; bottom: 10px; font-family: var(--font-mono); font-size: 12px; background: rgba(255,255,255,.92); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 8px; display: flex; gap: 6px; align-items: center; }
+.pview select { font: inherit; border: 0; background: transparent; }
+.pside { overflow: auto; padding: 14px var(--gutter-r) 24px var(--gutter-l); background: var(--sheet); }
+.pfamily { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 14px 0 6px; }
+.pfamily:first-child { margin-top: 0; }
+.pcards { display: grid; gap: 8px; }
+.pcard { text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border: 1.5px solid var(--rule); border-radius: 12px; background: #fff; cursor: pointer; }
+.pcard[aria-pressed="true"] { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.pcard b { font-family: var(--font-display); font-size: 14.5px; }
+.pcard .qty { font-family: var(--font-mono); font-size: 12px; background: var(--accent-soft); color: var(--accent-ink); border-radius: 999px; padding: 1px 9px; align-self: start; }
+.pcard small { grid-column: 1 / -1; color: var(--ink-2); font-size: 13px; }
+.pdetail { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.pdetail h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 17px; }
+.pstats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin: 10px 0; }
+.pstats div { background: var(--wash); border-radius: 10px; padding: 7px 9px; }
+.pstats b { display: block; font-family: var(--font-mono); font-size: 13px; }
+.pstats span { font-size: 11.5px; color: var(--ink-2); }
+.pact { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.pdetail ul, .pg ul, .pg ol { padding-left: 20px; margin: 6px 0 10px; }
+.pdetail li, .pg li { margin: 3px 0; }
+.pg { max-width: 760px; margin: 0 auto; padding: 18px var(--gutter-r) 40px var(--gutter-l); }
+.pg h3 { font-family: var(--font-display); font-size: 18px; margin: 22px 0 6px; }
+.pg h3:first-child { margin-top: 0; }
+.pg .pcallout { border: 1.5px solid var(--ink); border-radius: 12px; padding: 10px 14px; background: var(--accent-soft); margin: 12px 0; }
+.pg .pcallout.ok { background: var(--ok-soft); }
+.pg table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0 14px; }
+.pg th, .pg td { border: 1px solid var(--rule); padding: 6px 9px; text-align: left; vertical-align: top; }
+.pg th { background: var(--wash); font-family: var(--font-display); font-size: 13px; }
+.pg .ptwrap { overflow-x: auto; }
+.pg code { font-family: var(--font-mono); font-size: 12.5px; background: var(--wash); padding: 1px 5px; border-radius: 5px; }
+.pg .pchk label { display: flex; gap: 9px; align-items: flex-start; padding: 4px 0; cursor: pointer; }
+.pg .pchk input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); }
+.pnote { font-size: 13px; color: var(--ink-2); }
+</style>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <b>Smart Car Assembly</b>
+      <span id="brandSub">LAFVIN 4WD kit V2 · LA038</span>
+    </div>
+    <div class="seg" role="group" aria-label="Drawing style">
+      <button type="button" id="modeLine" aria-pressed="true">Line</button>
+      <button type="button" id="modeColor" aria-pressed="false">Color</button>
+    </div>
+    <button type="button" class="pbtn" data-open-studio aria-label="Open the 3D print studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Print</button>
+    <button type="button" class="iconbtn" id="openToc" aria-label="All steps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+  </header>
+
+  <main class="stage">
+    <section class="viewport" id="viewport" aria-label="3D assembly view">
+      <canvas id="gl" tabindex="-1"></canvas>
+      <div class="tags" id="tags"></div>
+      <div class="badge" id="badge" aria-hidden="true"><small>step</small><strong id="badgeNum">1</strong></div>
+      <div class="hint" id="hint">drag to turn · pinch to zoom</div>
+      <div class="vtools">
+        <button type="button" class="iconbtn" id="replay" aria-label="Replay this step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+        </button>
+        <button type="button" class="iconbtn" id="resetView" aria-label="Reset the view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        </button>
+      </div>
+    </section>
+    <aside class="sheet" id="sheet" aria-live="polite">
+      <div class="sheet-inner" id="sheetInner"></div>
+    </aside>
+  </main>
+
+  <nav class="pager" aria-label="Steps">
+    <button type="button" class="navbtn" id="prev" aria-label="Previous step">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="progress">
+      <div class="lbl"><span id="chapLbl">Get ready</span><span id="countLbl">1 / 31</span></div>
+      <div class="track"><i id="trackFill"></i></div>
+    </div>
+    <button type="button" class="navbtn primary" id="next" aria-label="Next step">
+      <span id="nextLbl">Next</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </nav>
+
+  <div class="cover" id="cover">
+    <div class="headline">
+      <span class="dot"></span>
+      <h1>swipe <span class="arr">→</span><br>to open</h1>
+    </div>
+    <div class="foot">
+      <div class="coverL">
+        <div class="kit">
+          <h2 id="coverTitle">Build the 4WD smart car</h2>
+          <p id="coverBlurb"></p>
+        </div>
+        <div class="kits" id="kits" role="radiogroup" aria-label="Choose your kit">
+          <button type="button" class="kitcard" role="radio" aria-checked="true" data-kit="la038"><b>LAFVIN 4WD kit V2</b><span>LA038 · expansion board, plug-in cables</span></button>
+          <button type="button" class="kitcard" role="radio" aria-checked="false" data-kit="l298n"><b>4WD chassis + L298N</b><span>Robot Lk video · shield + IR probes</span></button>
+          <button type="button" class="kitcard" role="radio" aria-checked="false" data-kit="r2wd"><b>3D-printed 2WD</b><span>printed decks + ball caster · same wiring</span></button>
+          <button type="button" class="kitcard" role="radio" aria-checked="false" data-kit="e2wd"><b>3D-printed 2WD + ESP32</b><span>Wi-Fi page · drive it from a phone</span></button>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
+      <div class="coverR">
+        <div class="slide" id="slide">
+          <div class="fill" id="slideFill"></div>
+          <div class="lane">slide to open the manual</div>
+          <button type="button" class="knob" id="knob" aria-label="Open the manual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <button type="button" class="resume" id="resume" hidden></button>
+        <button type="button" class="pbtn" data-open-studio><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>3D print the parts</button>
+        <p class="note" id="coverNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="scrim" id="scrim"></div>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+      <header>
+        <h2 id="tocTitle">All steps</h2>
+        <button type="button" class="iconbtn" id="closeToc" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <ul class="toc" id="toc"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="studio" id="studio" hidden role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+  <header>
+    <h2 id="studioTitle">3D print studio</h2>
+    <button type="button" class="iconbtn" id="closeStudio" aria-label="Close print studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" id="tabParts" aria-selected="true" data-pane="paneParts">Parts and STL viewer</button>
+    <button type="button" role="tab" aria-selected="false" data-pane="paneGuide">Print guide</button>
+    <button type="button" role="tab" aria-selected="false" data-pane="panePrinter">Send to your printer</button>
+  </div>
+  <div class="spane" id="paneParts">
+    <div class="pgrid">
+      <div class="pview">
+        <canvas id="pcanvas" aria-label="Interactive 3D preview of the selected STL part"></canvas>
+        <div class="fit" id="pfit"></div>
+        <label class="bedsel">Bed
+          <select id="pbed" aria-label="Your printer bed size"><option value="180">180 mm</option><option value="220" selected>220 mm</option><option value="235">235 mm</option><option value="256">256 mm</option><option value="300">300 mm</option></select>
+        </label>
+      </div>
+      <div class="pside">
+        <div id="plist"></div>
+        <div class="pdetail" id="pdetail"></div>
+      </div>
+    </div>
+  </div>
+  <div class="spane" id="paneGuide" hidden><div class="pg" id="guideBody"><h3>Before you slice</h3>
+<div class="pcallout"><b>Check your bed size first.</b> All three parts fit any bed of 100 mm or larger. Use the bed selector in the viewer to confirm each part fits yours.</div>
+<h3>Recommended settings</h3>
+<div class="ptwrap"><table>
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td>Material</td><td>PLA for a classroom build, PETG if the car will get hot or knocked about</td><td>PLA is the easiest to print. PETG flexes instead of cracking.</td></tr>
+<tr><td>Nozzle and layer height</td><td>0.4 mm nozzle, 0.2 mm layers</td><td>Good strength and a clean fit for the 3.4 mm screw holes.</td></tr>
+<tr><td>Walls</td><td>3 perimeters (about 1.2 mm)</td><td>Holes and thin bars stay strong.</td></tr>
+<tr><td>Infill</td><td>25% gyroid or grid </td><td>Plenty for a light robot.</td></tr>
+<tr><td>Supports</td><td>Off</td><td>Every part is designed to print without supports in the orientation it loads in.</td></tr>
+<tr><td>Bed adhesion</td><td>None needed</td><td>Large flat discs can lift at the edges.</td></tr>
+<tr><td>Orientation</td><td>Exactly as shown in the viewer</td><td>The STL files are already lying flat on the bed.</td></tr>
+</table></div>
+<h3>Print checklist</h3>
+<div class="pchk" id="chk">
+<label><input type="checkbox"> Clean and level the bed, and wipe it with isopropyl alcohol.</label>
+<label><input type="checkbox"> Load the STL into your slicer and confirm the part sits flat on the bed.</label>
+<label><input type="checkbox"> Set the quantity (bumper x2, cable guide x2).</label>
+<label><input type="checkbox"> Slice and check the preview: no supports, no gaps in the first layer.</label>
+<label><input type="checkbox"> Print one small part first (a spacer or cable guide) to test your fit.</label>
+<label><input type="checkbox"> Test the screw holes with an M3 screw. Drill out with a 3.4 mm bit if tight.</label>
+<label><input type="checkbox"> Remove brims and any strings with a craft knife.</label>
+</div>
+<h3>Where each part goes on the 4WD car</h3>
+<div class="ptwrap"><table>
+<tr><th>Part</th><th>Qty</th><th>Fits at</th><th>Hardware</th></tr>
+<tr><td>Bumper</td><td>2</td><td>Bottom plate holes at the front and rear edges (30 mm either side of centre). The two ears sit on top of the plate.</td><td>2 x M3 screws and nuts each</td></tr>
+<tr><td>Ultrasonic bracket</td><td>1</td><td>Replaces the black acrylic holder on the servo horn. Its three foot holes take the horn screws. Slide the HC-SR04 transducers into the two round windows.</td><td>Servo horn screws from the kit</td></tr>
+<tr><td>Cable guide</td><td>2</td><td>Pushes into the front and rear wire slots in the top plate. Route the motor and sensor wires through the comb notches.</td><td>None. A drop of glue if it is loose.</td></tr>
+</table></div>
+<div class="pcallout ok"><b>Fit note.</b> Hole spacings come from the chassis model in this manual. Kit plates can vary by a millimetre or two between batches, so print the cable guide first and test it in its slot before printing the larger parts.</div>
+<h3>Troubleshooting</h3>
+<ul>
+<li><b>Holes too tight:</b> enable "horizontal expansion" of +0.1 mm, or ream with a 3.4 mm drill bit.</li>
+<li><b>Stringing on the comb notches:</b> lower the nozzle temperature by 5 C and enable retraction.</li>
+</ul>
+</div></div>
+  <div class="spane" id="panePrinter" hidden><div class="pg" id="printerBody"><h3>The honest answer on printing directly from this page</h3>
+<div class="pcallout">A web page cannot send an STL straight to every brand of printer. Printers do not print STL files. A slicer turns the STL into G-code or a brand-specific file first, and each brand then has its own way to receive it. The route that works with <b>every</b> printer is: download the STL, open it in your slicer, and print from there.</div>
+<h3>Step 1: get the file</h3>
+<p>Open the <b>Parts and STL viewer</b> tab, choose a part, and press <b>Download STL (ZIP)</b>. The file arrives as a small ZIP with the .stl inside, so unzip it first (or drag the ZIP into most slicers). On a phone or tablet you can also press <b>Share to slicer app</b> to hand the file straight to an installed app such as Bambu Handy or Creality Print. For everything at once, use the ZIP button below.</p>
+<div class="pact"><button type="button" class="pbtn solid" data-zip="4wd-upgrades.zip">Download all parts (ZIP)</button></div>
+<h3>Step 2: open it in your slicer</h3>
+<div class="ptwrap"><table>
+<tr><th>Printer brand</th><th>Slicer to use</th><th>How to open the STL</th><th>How it reaches the printer</th></tr>
+<tr><td>Bambu Lab (A1, P1, X1)</td><td>Bambu Studio or OrcaSlicer</td><td>File, Import, or drag the STL onto the plate</td><td>Wi-Fi LAN or cloud. Press Print plate.</td></tr>
+<tr><td>Creality (Ender, K1, Hi)</td><td>Creality Print, Cura or OrcaSlicer</td><td>File, Open, or drag in</td><td>USB stick, Wi-Fi, or Creality Cloud</td></tr>
+<tr><td>Prusa</td><td>PrusaSlicer</td><td>File, Import, Import STL</td><td>PrusaLink, USB, or Prusa Connect</td></tr>
+<tr><td>Anycubic, Elegoo, Artillery, Sovol and other Marlin printers</td><td>Cura or OrcaSlicer</td><td>File, Open File(s)</td><td>SD card or USB stick</td></tr>
+<tr><td>Klipper printers (Voron, Sovol, K1)</td><td>OrcaSlicer or PrusaSlicer</td><td>File, Import</td><td>Fluidd or Mainsail upload, Moonraker API</td></tr>
+<tr><td>OctoPrint set-ups</td><td>Any slicer</td><td>Import the STL</td><td>OctoPrint plugin or upload G-code in the browser</td></tr>
+</table></div>
+<h3>Step 3: slice and send</h3>
+<ol>
+<li>Pick your printer and filament profile.</li>
+<li>Apply the settings from the <b>Print guide</b> tab.</li>
+<li>Set the copies (for example 2 bumpers).</li>
+<li>Slice, read the preview, then send or save the G-code as your printer expects.</li>
+</ol>
+<h3>What a true "print" button would need</h3>
+<p class="pnote">Three things can be added later for specific printers, but each has trade-offs. A USB link for Marlin printers can stream already-sliced G-code from Chrome or Edge using Web Serial. Network printers (OctoPrint, Moonraker, PrusaLink) accept an uploaded G-code file, but a hosted page is usually blocked from reaching a printer on your local network. Brand clouds (Bambu, Creality) require each vendor's own sign-in and are not open to third-party pages. Because of this, slicer handoff is the dependable option for a classroom with mixed printer brands.</p>
+</div></div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script>window.CAR4WD_KITS = ["l298n"];</script>
+<script type="module" src="./manual-app.js"></script>
+
+<script type="module" src="./studio-app.js"></script>
+
+</body></html>
