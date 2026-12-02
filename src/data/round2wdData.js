@@ -2,7 +2,7 @@
 // 4WD + L298N smart car kit. Printed parts are served from public/round-2wd/.
 export const ROUND_2WD = {
   title: "Round 2WD Smart Car",
-  subtitle: "Rebuild the 4WD kit electronics as a round two-deck 2WD robot that spins on the spot. Same sensors, same pins, same projects.",
+  subtitle: "Rebuild the 4WD kit electronics as a round two-deck 2WD robot that spins on the spot. Same sensors and projects, with an Arduino UNO or an ESP32 as the brain.",
   buildTime: "2 to 3 hours plus printing",
   skill: "Robotics + 3D printing",
   thumbnail: "https://media.base44.com/images/public/69d386ad9523e2ce04536574/0045f0ddb9f0c168bc6d37cae01b00e4_round_2wd_smart_car.jpg",
