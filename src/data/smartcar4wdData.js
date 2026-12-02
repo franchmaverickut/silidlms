@@ -78,11 +78,11 @@ export const SMART_CAR_4WD = {
   ],
   stlNote: "The printed parts are optional upgrades: the car builds and runs without them. Print one cable guide first and test the fit, then print the rest.",
   printSettings: [
-    { setting: "Material", value: "PLA or PETG" },
-    { setting: "Layer height", value: "0.2 mm" },
-    { setting: "Walls", value: "3 perimeters" },
-    { setting: "Infill", value: "25 to 30%, gyroid or grid" },
-    { setting: "Supports", value: "None. Every part is laid flat in its print position." },
+    { setting: "Material", value: "PLA for a classroom build, PETG if the car will get hot or knocked about" },
+    { setting: "Nozzle and layer height", value: "0.4 mm nozzle, 0.2 mm layers" },
+    { setting: "Walls", value: "3 perimeters (about 1.2 mm)" },
+    { setting: "Infill", value: "25% gyroid or grid" },
+    { setting: "Supports", value: "Off. Every part prints without supports in the orientation it loads in." },
     { setting: "Slicer", value: "Cura, PrusaSlicer, Bambu Studio or OrcaSlicer. Printers run G-code, so slice the STL first." },
   ],
 };
