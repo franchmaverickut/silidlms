@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronDown, ChevronUp, Clock, Cpu, Wrench, Check, Download, Printer, Lightbulb, Maximize2, Package } from "lucide-react";
+import { ChevronLeft, ChevronDown, ChevronUp, Clock, Cpu, Wrench, Check, Download, Printer, Lightbulb, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ROUND_2WD } from "@/data/round2wdData";
@@ -244,7 +244,7 @@ export default function Round2WDProject({ isPublic = false }) {
 
       {/* Build steps */}
       <Section title="Build Your Round 2WD Car" icon="🔧" defaultOpen={true} accent="amber">
-        <p className="text-sm text-muted-foreground leading-relaxed">Follow the steps in order and mark each one done. Use the 3D model above: drag the Explode slider and use Hide top deck to see where each part goes. Steps 9 onward follow the {brain.name} version.</p>
+        <p className="text-sm text-muted-foreground leading-relaxed">Follow the steps in order and mark each one done. For a picture of every step, use the Step-by-step manual at the top of the page; Explore the model lets you explode the car and hide the top deck. Steps 9 onward follow the {brain.name} version.</p>
         <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 space-y-1.5">
           <p className="font-poppins font-bold text-sm text-foreground">First time building a robot?</p>
           <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80">
