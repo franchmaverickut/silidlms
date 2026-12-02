@@ -158,6 +158,7 @@ export default function Round2WDProject({ isPublic = false }) {
       {/* Print */}
       <Section title="3D Print the Parts" icon="🖨️" defaultOpen={true} accent="purple">
         <p className="text-sm text-foreground/80 leading-relaxed">Download the STL files and preview each part before you print. Every part is already laid flat in its print position.</p>
+        <p className="text-xs text-muted-foreground leading-relaxed">{d.stlNote}</p>
         <a href={d.stlZipUrl} download>
           <Button variant="outline" className="w-full rounded-xl gap-2 border-purple-300 text-purple-700 hover:bg-purple-50">
             <Download size={16} /> Download all STL files (ZIP)
@@ -180,7 +181,7 @@ export default function Round2WDProject({ isPublic = false }) {
                 {d.stlFiles.map((f) => (
                   <tr key={f.file} className="align-top hover:bg-muted/20">
                     <td className="px-3 py-2 text-xs font-mono whitespace-nowrap">
-                      <a href={`/round-2wd/stl/${f.file}`} download className="text-primary underline underline-offset-2">{f.file}</a>
+                      <a href={`${d.stlDir}${f.file}`} download className="text-primary underline underline-offset-2">{f.file}</a>
                     </td>
                     <td className="px-3 py-2 text-xs whitespace-nowrap">{f.size}</td>
                     <td className="px-3 py-2 text-xs">{f.qty}</td>
