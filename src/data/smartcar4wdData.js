@@ -1,0 +1,88 @@
+// 4WD smart car lesson. Matches the 3D manual in public/smart-car-4wd/manual (kit "4WD chassis + L298N").
+const BASE = "/smart-car-4wd/manual/";
+
+export const SMART_CAR_4WD = {
+  title: "4WD Arduino Smart Car Kit",
+  subtitle: "Build a four-wheel-drive robot car with an L298N driver, a sensor on a servo and four IR line probes, then program it to avoid obstacles and follow a line.",
+  buildTime: "2 to 3 hours",
+  skill: "Beginner, with a little hot glue and soldering",
+  manualUrl: `${BASE}index.html`,
+  sketchName: "SmartCar_L298N_IR.ino",
+  sketchUrl: `${BASE}SmartCar_L298N_IR.ino`,
+  stlDir: `${BASE}stl/`,
+  stlZipUrl: `${BASE}stl/smart-car-4wd-stl.zip`,
+  videoUrl: "https://www.youtube.com/watch?v=0X_S7BlKe-M",
+  intro:
+    "Every learner builds the same car, in the same order, from one interactive 3D manual. Each step animates the parts into place, so you can turn the model, zoom in and see exactly where a screw or a wire goes before you touch the real kit. The wiring, the code and the printed parts on this page all match that manual.",
+  specs: [
+    { value: "4 TT motors", label: "Four-wheel drive" },
+    { value: "L298N", label: "Motor driver" },
+    { value: "UNO + Shield v5", label: "Controller" },
+    { value: "HC-SR04 on SG90", label: "Scanning distance sensor" },
+    { value: "4 IR probes", label: "Line sensors" },
+    { value: "2 × 18650", label: "Battery" },
+  ],
+  projects: [
+    { title: "Obstacle avoidance", desc: "Drives forward. When something is close it backs up, looks right and left, and turns toward the side with more room.", uses: "HC-SR04 on the servo (D10, A1, A2)" },
+    { title: "Line following", desc: "Put black tape under the probes and the car follows it, and stops while something blocks the way.", uses: "IR board on A0, A3, A4, A5" },
+    { title: "Lift and edge stop", desc: "Lift the car and it stops, because the probes no longer see the floor.", uses: "All four IR probes" },
+    { title: "Finish box", desc: "A black patch about 10 cm long works as a finish line: the car stops on it.", uses: "All four IR probes" },
+  ],
+  chapters: [
+    { name: "Get ready", steps: ["What you need", "Check the parts", "Print the parts"] },
+    { name: "Chassis", steps: ["Motor brackets", "Motors on the plate", "Six standoffs", "Wheels"] },
+    { name: "Line sensors", steps: ["IR probes", "IR board", "Probe cables", "IR board jumpers"] },
+    { name: "Top deck", steps: ["Driver jumpers", "Glue the driver", "Glue the UNO", "Sensor shield", "Join the decks"] },
+    { name: "Wiring", steps: ["Motors to the driver", "Driver to shield", "Power switch", "Battery holder", "Servo", "Servo plug", "Sensor on its arm", "Sensor wires", "IR board to shield", "Power wires"] },
+    { name: "Code and test", steps: ["Power check", "Tune the IR probes", "Upload the code", "Check the sensors", "Fit the sensor", "Test drive", "Follow a line", "Servo battery", "Fix common problems"] },
+  ],
+  inventory: [
+    { group: "Electronics", items: [["Arduino UNO", 1], ["Clear UNO case", 1], ["Sensor Shield v5.0", 1], ["L298N driver", 1], ["HC-SR04 sensor", 1], ["SG90 servo + arms", 1], ["4-channel IR board", 1], ["IR probe", 4], ["Rocker switch", 1]] },
+    { group: "Chassis kit", items: [["Acrylic plate", 2], ["TT gear motor", 4], ["Wheel", 4], ["T-bracket", 8], ["Standoff M3 × 30", 6], ["M3 × 10 screw", 16], ["M3 × 30 screw", 8], ["M3 nut", 12]] },
+    { group: "Power", items: [["2 × 18650 holder", 1], ["18650 cell, 3.7 V", 2]] },
+    { group: "Wires and tools", items: [["3-pin F-F cable", 4], ["Jumper F-F", 14], ["Jumper M-F", 2], ["USB cable", 1], ["Screwdriver", 1], ["Glue gun", 1], ["Soldering iron", 1]] },
+  ],
+  inventoryNote: "Counts are what this build uses. The chassis kit has 8 M3 nuts; the IR probes need 4 more.",
+  wiring: [
+    { part: "Left motors (red, black)", to: "L298N OUT1, OUT2", note: "Two motors per side, joined in parallel." },
+    { part: "Right motors (black, red)", to: "L298N OUT3, OUT4", note: "" },
+    { part: "L298N IN1, IN2, IN3, IN4", to: "Shield S pins D4, D5, D6, D7", note: "ENA and ENB keep their jumper caps. D5 and D6 pulse to set the speed." },
+    { part: "Servo plug", to: "Shield D10 row (brown on G)", note: "Plugs straight on." },
+    { part: "HC-SR04 Trig, Echo", to: "Shield A1 S, A2 S", note: "VCC and GND to A1 V and A1 G." },
+    { part: "IR board IN4, IN3, IN2, IN1", to: "Shield S pins A0, A3, A4, A5", note: "Probes far left to far right. VCC and GND to A0 V and A0 G." },
+    { part: "Battery + (through the switch), battery -", to: "L298N 12V, GND", note: "Solder the switch into the red wire.", warn: true },
+    { part: "UNO power", to: "L298N 5V, GND to shield IIC +, IIC -", note: "The driver's 5 V output feeds the UNO and every sensor.", warn: true },
+  ],
+  setup: [
+    "Install the Arduino IDE 2 from arduino.cc.",
+    "Plug the UNO in with the battery switched off. If no port appears, install the CH340 USB driver (most kit UNOs use this chip).",
+    "No extra libraries: the sketch uses Servo, which comes with the IDE.",
+    "Pick Tools > Board > Arduino Uno and the right Port, open the sketch and press Upload.",
+  ],
+  howToRun: [
+    "Switch on. The sensor turns to face straight ahead and the car waits.",
+    "Put the car down. Hold a hand closer than 10 cm in front of the sensor, then take it away. The car starts.",
+    "With black tape under the probes it follows the line. Without tape it explores and avoids obstacles.",
+    "Lift the car to stop it. Put it down and wave again to restart.",
+  ],
+  fixes: [
+    { title: "Wheels turn the wrong way", text: "Swap the two wires of that side at the driver, or set that side to true in the sketch.", code: "const bool LEFT_INVERT = true;" },
+    { title: "Steers away from the line", text: "Check that the far-left probe goes to A0 and the left motors to OUT1 and OUT2. If the Serial Monitor shows 1 over white floor, change this line.", code: "const int LINE_BLACK = LOW;" },
+    { title: "Runs off the line on curves", text: "Slow it down: try 120 to 150. If it still runs off, raise KP a little.", code: "const int LINE_SPEED = 130;" },
+    { title: "Bumps into things", text: "Make it stop sooner: try 30 to 45.", code: "const int STOP_CM = 40;" },
+  ],
+  stlFiles: [
+    { file: "4WD_bumper_x2.stl", size: "36 × 75 × 8", qty: 2, what: "Front and rear bumper. The ears bolt to the bottom plate holes 30 mm either side of centre with M3 × 8 screws and nuts." },
+    { file: "4WD_ultrasonic_bracket.stl", size: "46 × 38 × 26", qty: 1, what: "HC-SR04 holder for the servo arm. Prints face down with no supports. Keep the servo at 90° when you fit it." },
+    { file: "4WD_cable_guide_x2.stl", size: "14 × 50 × 5.6", qty: 2, what: "Presses into the front and rear wire slots of the top plate. Prints in minutes, so use it as your fit test." },
+  ],
+  stlNote: "The printed parts are optional upgrades: the car builds and runs without them. Print one cable guide first and test the fit, then print the rest.",
+  printSettings: [
+    { setting: "Material", value: "PLA or PETG" },
+    { setting: "Layer height", value: "0.2 mm" },
+    { setting: "Walls", value: "3 perimeters" },
+    { setting: "Infill", value: "25 to 30%, gyroid or grid" },
+    { setting: "Supports", value: "None. Every part is laid flat in its print position." },
+    { setting: "Slicer", value: "Cura, PrusaSlicer, Bambu Studio or OrcaSlicer. Printers run G-code, so slice the STL first." },
+  ],
+};
