@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ROUND_2WD } from "@/data/round2wdData";
 import ZipStlViewer from "@/components/maker/ZipStlViewer";
+import { BRAINS, NOVICE_TIPS } from "@/data/round2wdBrains";
+import BrainPicker from "@/components/maker/BrainPicker";
+import WiringTable from "@/components/maker/WiringTable";
+import SketchBlock from "@/components/maker/SketchBlock";
 
 function Section({ title, icon, children, defaultOpen = false, accent = "blue" }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -57,10 +61,21 @@ function StepCard({ step, done, onToggle }) {
 
 export default function Round2WDProject({ isPublic = false }) {
   const d = ROUND_2WD;
+  const [brainId, setBrainId] = useState(() => (new URLSearchParams(window.location.search).get("brain") === "esp32" ? "esp32" : "arduino"));
+  const brain = BRAINS[brainId];
+  const chooseBrain = (id) => {
+    setBrainId(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set("brain", id);
+    window.history.replaceState(null, "", url);
+  };
+  const steps = [...d.steps.filter((s) => s.num <= 8), ...brain.steps];
+  const kitParts = [...d.kitParts.filter((p) => p.name !== "Arduino UNO in clear case"), ...brain.boardParts];
   const [completed, setCompleted] = useState({});
-  const toggle = (num) => setCompleted((c) => ({ ...c, [num]: !c[num] }));
-  const doneCount = Object.values(completed).filter(Boolean).length;
-  const pct = Math.round((doneCount / d.steps.length) * 100);
+  const stepKey = (num) => `${brainId}-${num}`;
+  const toggle = (num) => setCompleted((c) => ({ ...c, [stepKey(num)]: !c[stepKey(num)] }));
+  const doneCount = steps.filter((s) => completed[stepKey(s.num)]).length;
+  const pct = Math.round((doneCount / steps.length) * 100);
 
   return (
     <div className="max-w-4xl mx-auto pb-16 space-y-6">
@@ -82,7 +97,7 @@ export default function Round2WDProject({ isPublic = false }) {
         <div className="flex flex-wrap gap-5 text-muted-foreground text-sm">
           <span className="flex items-center gap-1.5"><Clock size={15} /> {d.buildTime}</span>
           <span className="flex items-center gap-1.5"><Cpu size={15} /> {d.skill}</span>
-          <span className="flex items-center gap-1.5"><Wrench size={15} /> {d.steps.length} Steps</span>
+          <span className="flex items-center gap-1.5"><Wrench size={15} /> {steps.length} Steps ({brain.name})</span>
         </div>
       </div>
 
@@ -118,7 +133,7 @@ export default function Round2WDProject({ isPublic = false }) {
         <div>
           <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
             <span>Build progress</span>
-            <span className="font-medium">{doneCount} / {d.steps.length} steps</span>
+            <span className="font-medium">{doneCount} / {steps.length} steps</span>
           </div>
           <div className="h-2 rounded-full bg-muted overflow-hidden">
             <div className="h-full bg-green-500 transition-all duration-300" style={{ width: `${pct}%` }} />
@@ -126,19 +141,31 @@ export default function Round2WDProject({ isPublic = false }) {
         </div>
       </Card>
 
+      {/* Brain */}
+      <Section title="Choose the Brain: Arduino or ESP32" icon="🧠" defaultOpen={true} accent="green">
+        <p className="text-sm text-foreground/80 leading-relaxed">The printed parts, motors and sensors are the same for both. Pick one; the parts list, wiring, steps and code below change to match.</p>
+        <BrainPicker value={brainId} onChange={chooseBrain} />
+        {brain.extraBuy && (
+          <div className="flex gap-2 items-start p-3 rounded-lg bg-amber-50 border border-amber-200">
+            <Package size={14} className="text-amber-600 flex-shrink-0 mt-0.5" />
+            <p className="text-xs text-amber-800 leading-relaxed">{brain.extraBuy}</p>
+          </div>
+        )}
+      </Section>
+
       {/* Projects */}
-      <Section title="Same Projects as the 4WD Car" icon="🧭" defaultOpen={true} accent="blue">
+      <Section title="Projects You Can Run" icon="🧭" defaultOpen={true} accent="blue">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {d.projects.map((p) => (
             <div key={p.title} className="rounded-xl border border-border/60 bg-white p-4 space-y-1">
               <p className="font-poppins font-bold text-sm text-foreground">{p.title}</p>
               <p className="text-sm text-foreground/75 leading-relaxed">{p.desc}</p>
-              <p className="text-[11px] font-mono text-muted-foreground">{p.uses}</p>
+              <p className="text-[11px] font-mono text-muted-foreground">{brain.projectPins[p.title] || p.uses}</p>
             </div>
           ))}
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          The sketches from the <Link to={isPublic ? "/share/smart-car-kit" : "/maker/smart-car-kit"} className="text-primary underline underline-offset-2">4WD Arduino Smart Car Kit</Link> run unchanged because every pin stays the same. Each driver channel now powers one motor instead of two.
+          The {brain.name} sketch below runs obstacle avoidance and line following in one program, and stops when the car is lifted or reaches a table edge. The mazes and follow me are the next challenges to code on top of it. The sketches in the <Link to={isPublic ? "/share/smart-car-kit" : "/maker/smart-car-kit"} className="text-primary underline underline-offset-2">4WD Arduino Smart Car Kit</Link> lesson use different pins, so use the sketch on this page for this car.
         </p>
       </Section>
 
@@ -198,7 +225,7 @@ export default function Round2WDProject({ isPublic = false }) {
       {/* Kit parts */}
       <Section title="Parts from the 4WD Kit" icon="📦" defaultOpen={false} accent="slate">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {d.kitParts.map((p) => (
+          {kitParts.map((p) => (
             <div key={p.name} className="flex gap-3 items-start rounded-xl border border-border/60 bg-white px-3 py-2">
               <span className="font-poppins font-bold text-sm w-7 text-right flex-shrink-0">{p.qty}</span>
               <div className="min-w-0">
@@ -214,12 +241,33 @@ export default function Round2WDProject({ isPublic = false }) {
         </div>
       </Section>
 
+      {/* Wiring */}
+      <Section title={`Wiring: ${brain.name}`} icon="🔌" defaultOpen={false} accent="green">
+        <WiringTable rows={brain.wiring} resetKey={brainId} />
+      </Section>
+
+      {/* Code */}
+      <Section title={`Code: ${brain.name}`} icon="💻" defaultOpen={false} accent="blue">
+        <h3 className="font-poppins font-bold text-sm text-foreground">Set up your computer once</h3>
+        <ol className="list-decimal pl-5 space-y-1 text-sm text-foreground/80">
+          {brain.setup.map((s) => <li key={s}>{s}</li>)}
+        </ol>
+        <SketchBlock name={brain.sketchName} url={brain.sketchUrl} />
+        <p className="text-xs text-muted-foreground leading-relaxed">Change only the lines in the tuning block at the top. If a wheel runs backward, set LEFT_INVERT or RIGHT_INVERT to true. If the car spins too far, lower TURN_MS. Open the Serial Monitor at {brain.serialBaud} baud to see what the probes and the sensor read.</p>
+      </Section>
+
       {/* Build steps */}
       <Section title="Build Your Round 2WD Car" icon="🔧" defaultOpen={true} accent="amber">
-        <p className="text-sm text-muted-foreground leading-relaxed">Follow the steps in order and mark each one done. Use the 3D model above: drag the Explode slider and use Hide top deck to see where each part goes.</p>
+        <p className="text-sm text-muted-foreground leading-relaxed">Follow the steps in order and mark each one done. Use the 3D model above: drag the Explode slider and use Hide top deck to see where each part goes. Steps 9 onward follow the {brain.name} version.</p>
+        <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 space-y-1.5">
+          <p className="font-poppins font-bold text-sm text-foreground">First time building a robot?</p>
+          <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80">
+            {NOVICE_TIPS.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
         <div className="space-y-4">
-          {d.steps.map((step) => (
-            <StepCard key={step.num} step={step} done={!!completed[step.num]} onToggle={() => toggle(step.num)} />
+          {steps.map((step) => (
+            <StepCard key={stepKey(step.num)} step={step} done={!!completed[stepKey(step.num)]} onToggle={() => toggle(step.num)} />
           ))}
         </div>
         <div className="flex gap-2 items-start p-3 rounded-lg bg-amber-50 border border-amber-200">
