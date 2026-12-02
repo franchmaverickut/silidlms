@@ -9,6 +9,7 @@ import { BRAINS, NOVICE_TIPS } from "@/data/round2wdBrains";
 import BrainPicker from "@/components/maker/BrainPicker";
 import WiringTable from "@/components/maker/WiringTable";
 import SketchBlock from "@/components/maker/SketchBlock";
+import Interactive3DCard from "@/components/maker/Interactive3DCard";
 
 function Section({ title, icon, children, defaultOpen = false, accent = "blue" }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -102,22 +103,7 @@ export default function Round2WDProject({ isPublic = false }) {
       </div>
 
       {/* Interactive 3D model */}
-      <Card className="overflow-hidden border-border/60 shadow-md">
-        <div className="relative w-full h-[620px] md:h-[640px] bg-[#fbfbf8]">
-          <iframe
-            src={d.viewerUrl}
-            title="Round 2WD Smart Car 3D model"
-            className="absolute inset-0 w-full h-full border-0"
-            loading="lazy"
-          />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t border-border/50 bg-white">
-          <span className="text-xs text-muted-foreground">Drag to turn, scroll or pinch to zoom, tap a part to name it.</span>
-          <a href={d.viewerUrl} target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="sm" className="rounded-full gap-1.5 text-xs"><Maximize2 size={13} /> Open full screen</Button>
-          </a>
-        </div>
-      </Card>
+      <Interactive3DCard brainId={brainId} />
 
       {/* Intro + specs */}
       <Card className="p-6 border-border/60 shadow-sm space-y-4">
