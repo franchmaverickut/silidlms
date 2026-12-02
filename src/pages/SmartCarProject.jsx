@@ -7,6 +7,7 @@ import { SMART_CAR_4WD } from "@/data/smartcar4wdData";
 import ZipStlViewer from "@/components/maker/ZipStlViewer";
 import WiringTable from "@/components/maker/WiringTable";
 import SketchBlock from "@/components/maker/SketchBlock";
+import EmbeddedHtml from "@/components/maker/EmbeddedHtml";
 
 function Section({ title, icon, children, defaultOpen = false, accent = "blue" }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -73,7 +74,7 @@ export default function SmartCarProject({ isPublic = false }) {
           <span className="font-poppins font-bold text-sm text-foreground">Interactive 3D assembly manual</span>
         </div>
         <div className="relative w-full h-[620px] md:h-[700px] bg-muted/20">
-          <iframe src={d.manualUrl} title="4WD Smart Car: interactive 3D assembly manual" className="absolute inset-0 w-full h-full border-0" loading="lazy" />
+          <EmbeddedHtml src={d.manualUrl} title="4WD Smart Car: interactive 3D assembly manual" className="absolute inset-0 w-full h-full border-0" />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t border-border/50 bg-card">
           <span className="text-xs text-muted-foreground">Open the cover, then press Next. Drag to turn the car, scroll or pinch to zoom. The print studio is in the Print the parts step.</span>

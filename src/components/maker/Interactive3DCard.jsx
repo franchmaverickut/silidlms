@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BookOpen, Box, Maximize2, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import EmbeddedHtml from "@/components/maker/EmbeddedHtml";
 
 const MODES = [
   { id: "manual", label: "Step-by-step manual", icon: BookOpen, url: "/round-2wd/manual/index.html", hint: "Swipe to open, then press Next. Each step animates the parts into place; drag to turn the car." },
@@ -31,7 +32,7 @@ export default function Interactive3DCard({ brainId }) {
         </div>
       )}
       <div className="relative w-full h-[620px] md:h-[680px] bg-muted/20">
-        <iframe key={m.id} src={m.url} title={`Round 2WD Smart Car: ${m.label}`} className="absolute inset-0 w-full h-full border-0" loading="lazy" />
+        <EmbeddedHtml key={m.id} src={m.url} title={`Round 2WD Smart Car: ${m.label}`} className="absolute inset-0 w-full h-full border-0" />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t border-border/50 bg-card">
         <span className="text-xs text-muted-foreground">{m.hint}</span>
