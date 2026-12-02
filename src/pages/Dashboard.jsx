@@ -84,7 +84,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       {/* Welcome Hero */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary to-orange-400 p-7 text-white shadow-lg shadow-primary/20">
+      <div className="relative overflow-hidden rounded-card bg-gradient-to-br from-primary to-orange-400 p-7 md:p-9 text-white shadow-lift">
         <div className="absolute -top-8 -right-8 w-40 h-40 bg-white/10 rounded-full" />
         <div className="absolute -bottom-10 -right-2 w-28 h-28 bg-white/5 rounded-full" />
         <div className="relative z-10">

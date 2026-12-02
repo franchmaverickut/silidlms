@@ -44,7 +44,7 @@ export default function MakerLessonCard({ lesson, progress, isTeacher, onDelete 
 
   return (
     <Link to={`/maker/${lesson.id}`}>
-      <Card className="overflow-hidden border-border/60 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
+      <Card className="overflow-hidden hover:shadow-lift hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
         {/* Thumbnail */}
         <div className="relative h-44 overflow-hidden bg-gradient-to-br from-primary/15 to-orange-200/30">
           {lesson.thumbnail_url || lesson.hero_image_url ? (

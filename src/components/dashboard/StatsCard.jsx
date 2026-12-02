@@ -9,14 +9,14 @@ export default function StatsCard({ icon: Icon, label, value, color = "primary",
   };
 
   return (
-    <Card className="p-5 border-border/60 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between">
+    <Card className="p-5 hover:shadow-lift transition-shadow">
+      <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm text-muted-foreground font-medium">{label}</p>
-          <p className="text-2xl font-poppins font-bold text-foreground mt-1">{value}</p>
-          {trend && <p className="text-xs text-secondary font-medium mt-1">{trend}</p>}
+          <p className="text-3xl font-poppins font-bold tracking-tight text-foreground mt-1">{value}</p>
+          {trend && <p className="text-xs text-secondary font-medium mt-1.5">{trend}</p>}
         </div>
-        <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${colorMap[color]}`}>
+        <div className={`w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 ${colorMap[color]}`}>
           <Icon size={20} />
         </div>
       </div>

@@ -27,7 +27,7 @@ export default function CourseCard({ course, progress, showProgress = false, can
 
   return (
     <Link to={`/courses/${course.id}`}>
-      <Card className="overflow-hidden border-border/60 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
+      <Card className="overflow-hidden hover:shadow-lift hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
         {/* Thumbnail */}
         <div className="relative h-44 bg-gradient-to-br from-primary/20 to-secondary/20 overflow-hidden">
           {course.thumbnail_url ? (

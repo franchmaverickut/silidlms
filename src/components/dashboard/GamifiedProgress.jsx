@@ -28,7 +28,7 @@ export default function GamifiedProgress({ enrollments, courses }) {
           const { bar, text, label } = getProgressColor(pct);
           return (
             <Link key={enrollment.id} to={`/courses/${course.id}`}>
-              <Card className="p-4 border-border/60 hover:border-primary/30 hover:shadow-sm transition-all cursor-pointer flex items-center gap-4">
+              <Card className="p-4 hover:shadow-lift transition-all cursor-pointer flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                   <BookOpen className="text-primary" size={20} />
                 </div>
