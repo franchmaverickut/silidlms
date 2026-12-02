@@ -151,7 +151,7 @@ export default function Round2WDProject({ isPublic = false }) {
           ))}
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          The {brain.name} sketch below runs obstacle avoidance and line following in one program, and stops when the car is lifted or reaches a table edge. The mazes and follow me are the next challenges to code on top of it. The sketches in the <Link to={isPublic ? "/share/smart-car-kit" : "/maker/smart-car-kit"} className="text-primary underline underline-offset-2">4WD Arduino Smart Car Kit</Link> lesson use different pins, so use the sketch on this page for this car.
+          The {brain.name} sketch below runs obstacle avoidance and line following in one program, and stops when the car is lifted or reaches a table edge. The mazes and follow me are the next challenges to code on top of it. The <Link to={isPublic ? "/share/smart-car-kit" : "/maker/smart-car-kit"} className="text-primary underline underline-offset-2">4WD Arduino Smart Car Kit</Link> lesson is a different car, so use the sketch on this page for this one.
         </p>
       </Section>
 
