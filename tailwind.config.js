@@ -9,9 +9,17 @@ module.exports = {
         inter: ['var(--font-inter)'],
       },
   		borderRadius: {
+  			xl: 'calc(var(--radius) + 4px)',
+  			'2xl': 'calc(var(--radius) + 8px)',
+  			card: 'calc(var(--radius) + 8px)',
+  			pill: '9999px',
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
+  		},
+  		boxShadow: {
+  			soft: '0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 28px -12px rgba(16, 24, 40, 0.12)',
+  			lift: '0 2px 4px rgba(16, 24, 40, 0.05), 0 20px 44px -14px rgba(16, 24, 40, 0.18)'
   		},
   		colors: {
   			background: 'hsl(var(--background))',
@@ -47,6 +55,10 @@ module.exports = {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
+  			ink: {
+  				DEFAULT: 'hsl(var(--ink))',
+  				foreground: 'hsl(var(--ink-foreground))'
+  			},
   			chart: {
   				'1': 'hsl(var(--chart-1))',
   				'2': 'hsl(var(--chart-2))',

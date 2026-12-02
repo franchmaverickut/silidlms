@@ -35,15 +35,17 @@ export default function Sidebar({ user, collapsed, onToggle }) {
   const items = navItems[role] || navItems.student;
 
   return (
-    <aside className={`fixed left-0 top-0 h-screen bg-sidebar flex flex-col z-40 shadow-2xl transition-all duration-300 ${collapsed ? "w-16" : "w-64"}`}>
+    <aside className={`fixed left-0 top-0 h-screen bg-sidebar border-r border-sidebar-border flex flex-col z-40 transition-all duration-300 ${collapsed ? "w-16" : "w-64"}`}>
       {/* Logo + toggle */}
-      <div className={`flex items-center border-b border-sidebar-border ${collapsed ? "justify-center px-2 py-5" : "px-5 py-5 justify-between"}`}>
+      <div className={`flex items-center ${collapsed ? "justify-center px-2 py-6" : "px-5 py-6 justify-between"}`}>
         {!collapsed && (
-          <img src="https://media.base44.com/images/public/69d386ad9523e2ce04536574/91c0dc902_IMG_3183.png" alt="SilidLMS" className="h-10 w-auto" />
+          <div className="rounded-2xl bg-ink px-3 py-2">
+            <img src="https://media.base44.com/images/public/69d386ad9523e2ce04536574/91c0dc902_IMG_3183.png" alt="SilidLMS" className="h-7 w-auto" />
+          </div>
         )}
         <button
           onClick={onToggle}
-          className="text-sidebar-foreground/50 hover:text-sidebar-foreground transition-colors p-1 rounded-lg hover:bg-sidebar-accent"
+          className="text-sidebar-foreground/40 hover:text-sidebar-foreground transition-colors p-1.5 rounded-full hover:bg-sidebar-accent"
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
@@ -52,13 +54,13 @@ export default function Sidebar({ user, collapsed, onToggle }) {
 
       {/* User info */}
       {!collapsed && (
-        <div className="px-4 py-4 border-b border-sidebar-border">
-          <div className="flex items-center gap-3 px-2 py-2 rounded-xl bg-sidebar-accent">
-            <div className="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-primary font-poppins font-bold text-sm flex-shrink-0">
+        <div className="px-3 pb-4">
+          <div className="flex items-center gap-3 px-3 py-3 rounded-2xl bg-sidebar-accent/70">
+            <div className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center text-primary font-poppins font-bold text-sm flex-shrink-0">
               {user?.full_name?.charAt(0)?.toUpperCase() || "U"}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sidebar-foreground font-medium text-sm truncate">{user?.full_name || "User"}</p>
+              <p className="text-sidebar-foreground font-semibold text-sm truncate">{user?.full_name || "User"}</p>
               <p className="text-sidebar-foreground/50 text-xs capitalize">{role}</p>
             </div>
           </div>
@@ -67,15 +69,15 @@ export default function Sidebar({ user, collapsed, onToggle }) {
 
       {/* Collapsed avatar */}
       {collapsed && (
-        <div className="flex justify-center py-4 border-b border-sidebar-border">
-          <div className="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-primary font-poppins font-bold text-sm">
+        <div className="flex justify-center pb-4">
+          <div className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center text-primary font-poppins font-bold text-sm">
             {user?.full_name?.charAt(0)?.toUpperCase() || "U"}
           </div>
         </div>
       )}
 
       {/* Navigation */}
-      <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
+      <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
         {items.map(({ icon: Icon, label, path }) => {
           const isActive = location.pathname === path;
           return (
@@ -83,9 +85,9 @@ export default function Sidebar({ user, collapsed, onToggle }) {
               key={label}
               to={path}
               title={collapsed ? label : undefined}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group ${collapsed ? "justify-center" : ""} ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-full transition-all duration-200 group ${collapsed ? "justify-center" : ""} ${
                 isActive
-                  ? "bg-primary text-white shadow-lg shadow-primary/25"
+                  ? "bg-primary/10 text-primary font-semibold"
                   : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground"
               }`}
             >
@@ -98,11 +100,11 @@ export default function Sidebar({ user, collapsed, onToggle }) {
       </nav>
 
       {/* Logout */}
-      <div className="px-2 py-4 border-t border-sidebar-border">
+      <div className="px-3 py-4 border-t border-sidebar-border/70">
         <button
           onClick={() => base44.auth.logout("/")}
           title={collapsed ? "Log Out" : undefined}
-          className={`flex items-center gap-3 px-3 py-2.5 rounded-xl w-full text-sidebar-foreground/50 hover:text-destructive hover:bg-destructive/10 transition-all duration-200 ${collapsed ? "justify-center" : ""}`}
+          className={`flex items-center gap-3 px-3.5 py-2.5 rounded-full w-full text-sidebar-foreground/50 hover:text-destructive hover:bg-destructive/10 transition-all duration-200 ${collapsed ? "justify-center" : ""}`}
         >
           <LogOut size={18} />
           {!collapsed && <span className="font-medium text-sm">Log Out</span>}
